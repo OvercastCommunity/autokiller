@@ -1,21 +1,21 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>net.climaxmc.autokiller</groupId>
-	<artifactId>AutoKiller</artifactId>
-	<version>2.6.1-SNAPSHOT</version>
-	<name>AutoKiller</name>
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>net.climaxmc.autokiller</groupId>
+    <artifactId>AutoKiller</artifactId>
+    <version>2.6.1-SNAPSHOT</version>
+    <name>AutoKiller</name>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.bukkit.main>net.climaxmc.autokiller.AutoKiller</project.bukkit.main>
-        <project.paper.api>1.21.11</project.paper.api>
+        <project.paper.api>26.3</project.paper.api>
         <project.author>Jonhan</project.author>
     </properties>
 
-	<repositories>
+    <repositories>
         <repository>
             <id>pgm-repo-snapshots</id>
             <url>https://repo.pgm.fyi/snapshots</url>
@@ -24,36 +24,40 @@
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
-		<repository>
-			<id>viaversion-repo</id>
-			<url>https://repo.viaversion.com</url>
-		</repository>
-	</repositories>
+        <repository>
+            <id>viaversion-repo</id>
+            <url>https://repo.viaversion.com</url>
+        </repository>
+        <repository>
+            <id>codemc-releases</id>
+            <url>https://repo.codemc.io/repository/maven-releases/</url>
+        </repository>
+    </repositories>
 
-	<dependencies>
+    <dependencies>
         <!-- Bukkit/Paper API -->
         <dependency>
             <groupId>dev.pgm.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.8_1.21.11-SNAPSHOT</version>
+            <version>1.8_26.3-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
 
-		<!-- ProtocolLib -->
-		<dependency>
-			<groupId>net.dmulloy2</groupId>
-			<artifactId>ProtocolLib</artifactId>
-			<version>5.4.0</version>
+        <!-- PacketEvents -->
+        <dependency>
+            <groupId>com.github.retrooper</groupId>
+            <artifactId>packetevents-spigot</artifactId>
+            <version>2.15.1</version>
             <scope>provided</scope>
-		</dependency>
+        </dependency>
 
-		<!-- ViaVersion -->
-		<dependency>
-			<groupId>com.viaversion</groupId>
-			<artifactId>viaversion-api</artifactId>
-			<version>[5.0.0,6.0.0)</version>
-			<scope>provided</scope>
-		</dependency>
+        <!-- ViaVersion -->
+        <dependency>
+            <groupId>com.viaversion</groupId>
+            <artifactId>viaversion-api</artifactId>
+            <version>[5.0.0,6.0.0)</version>
+            <scope>provided</scope>
+        </dependency>
 
         <!-- BungeeCord API -->
         <dependency>
@@ -62,22 +66,22 @@
             <version>1.21-R0.2</version>
             <scope>provided</scope>
         </dependency>
-	</dependencies>
+    </dependencies>
 
-	<build>
-		<resources>
-			<!-- Include the required plugin.yml and config.yml for Bukkit -->
-			<resource>
-				<directory>${basedir}/src/main/resources</directory>
-				<filtering>true</filtering>
-			</resource>
-		</resources>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.15.0</version>
-			</plugin>
+    <build>
+        <resources>
+            <!-- Include the required plugin.yml and config.yml for Bukkit -->
+            <resource>
+                <directory>${basedir}/src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.15.0</version>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -127,7 +131,6 @@
                     </dependency>
                 </dependencies>
             </plugin>
-		</plugins>
-	</build>
-
+        </plugins>
+    </build>
 </project>
